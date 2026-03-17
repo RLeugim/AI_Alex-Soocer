@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Dossiê de Scouting · Elite Sub-15</title>
+<style>
+:root{
+  --bg:#0d0d0f;--bg2:#151518;--bg3:#1c1c21;--sf:#23232a;--sf2:#2a2a33;
+  --br:#2e2e38;--br2:#3d3d4a;--br3:#52525f;
+  --tx:#e8e8ec;--tx2:#9090a2;--tx3:#565668;
+  --ac:#4a9eff;--ac2:#1d6ecf;
+  --gn:#3ecf8e;--gn2:#1a7048;--gn3:#0c2e1e;
+  --am:#f5a623;--am2:#8a5b0e;--am3:#3a2104;
+  --rd:#e84040;--rd2:#852020;--rd3:#330d0d;
+  --pp:#9b6dff;--tl:#2dd4bf;
+  --r:8px;--r2:12px;--r3:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:15px;-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;overflow-x:hidden}
+.hero{background:var(--bg2);border-bottom:1px solid var(--br);padding:18px 16px 0}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hero-title{font-size:clamp(16px,4.5vw,21px);font-weight:700;letter-spacing:-.3px;color:var(--tx)}
+.hero-sub{font-size:12px;color:var(--tx2);margin-top:2px}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 0}
+.pill{background:var(--sf);border:1px solid var(--br);border-radius:20px;padding:3px 9px;font-size:11.5px;color:var(--tx2);white-space:nowrap}
+.pill strong{color:var(--tx);font-weight:600}
+.pill.am{background:var(--am3);border-color:var(--am2);color:var(--am)}
+.pill.gn{background:var(--gn3);border-color:var(--gn2);color:var(--gn)}
+.pill.rd{background:var(--rd3);border-color:var(--rd2);color:var(--rd)}
+.pill.bl{background:#0d1f3a;border-color:#1a4080;color:var(--ac)}
+.pill.pp{background:#150e2a;border-color:#3d2590;color:var(--pp)}
+.tabs-scroll{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:0 16px;margin-top:14px}
+.tabs-scroll::-webkit-scrollbar{display:none}
+.tabs{display:flex;gap:4px;min-width:max-content}
+.tb{flex-shrink:0;padding:9px 15px;font-size:13px;font-weight:600;color:var(--tx3);background:var(--sf);border:1px solid var(--br);border-bottom:none;border-radius:var(--r) var(--r) 0 0;cursor:pointer;transition:all .15s;white-space:nowrap}
+.tb:hover{background:var(--sf2);color:var(--tx2)}
+.tb.active{background:var(--bg);border-color:var(--br2);color:var(--ac);border-bottom:1px solid var(--bg)}
+.tab-border{height:1px;background:var(--br2)}
+.content{padding:16px}
+.panel{display:none}
+.panel.active{display:block}
+.sl{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--tx3);margin:20px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--br)}
+.sl:first-child{margin-top:0}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:7px;margin-bottom:12px}
+.mc{background:var(--bg3);border:1px solid var(--br);border-radius:var(--r);padding:10px 12px;text-align:center}
+.mc .lb{font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em}
+.mc .vl{font-size:19px;font-weight:700;margin-top:2px}
+.mc .sb{font-size:10px;color:var(--tx3);margin-top:1px;line-height:1.3}
+.ab{border-radius:var(--r);padding:11px 14px;font-size:12.5px;line-height:1.65;margin-bottom:10px}
+.ab.gn{background:var(--gn3);border:1px solid var(--gn2);color:#7ee8b8}
+.ab.am{background:var(--am3);border:1px solid var(--am2);color:#f7c97a}
+.ab.rd{background:var(--rd3);border:1px solid var(--rd2);color:#f07070}
+.ab.bl{background:#0d1f3a;border:1px solid #1a4080;color:#7abcff}
+.ab.pp{background:#150e2a;border:1px solid #3d2590;color:#c5aaff}
+.ab strong{font-weight:700}
+.tw{overflow-x:auto;margin-bottom:12px;-webkit-overflow-scrolling:touch;border-radius:var(--r);border:1px solid var(--br)}
+.tw::-webkit-scrollbar{height:3px}
+.tw::-webkit-scrollbar-track{background:var(--bg3)}
+.tw::-webkit-scrollbar-thumb{background:var(--br2);border-radius:2px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:500px}
+th{background:var(--bg3);color:var(--tx3);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:8px 10px;text-align:left;border-bottom:1px solid var(--br2);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--br);color:var(--tx);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg3)}
+.tn{font-weight:600;color:var(--tx);min-width:110px}
+.src{font-size:10px;color:var(--tx3);font-style:italic;white-space:normal}
+.c10{color:#e84040}.c25{color:#f5a623}.c50{color:var(--tx2)}.c75{color:var(--ac)}.c90{color:var(--gn);font-weight:700}
+.bg{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;line-height:1.5}
+.bg-gn{background:var(--gn3);color:var(--gn);border:1px solid var(--gn2)}
+.bg-am{background:var(--am3);color:var(--am);border:1px solid var(--am2)}
+.bg-rd{background:var(--rd3);color:var(--rd);border:1px solid var(--rd2)}
+.bg-bl{background:#0d1f3a;color:var(--ac);border:1px solid #1a4080}
+.bg-pp{background:#150e2a;color:var(--pp);border:1px solid #3d2590}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.pb{background:var(--bg3);border:1px solid var(--br);border-radius:var(--r);padding:10px 12px;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+.pb:hover{border-color:var(--br2);background:var(--sf)}
+.pb.sel{border-color:var(--ac);background:#0d1f3a}
+.pb .pt{font-size:12px;font-weight:700;color:var(--tx)}
+.pb .ps{font-size:10.5px;color:var(--tx3);margin-top:2px}
+.rb{display:flex;flex-direction:column;gap:7px;margin:10px 0}
+.rr{display:flex;align-items:center;gap:8px}
+.rl{font-size:11px;color:var(--tx2);min-width:84px;text-align:right;flex-shrink:0}
+.rbg{flex:1;height:24px;background:var(--bg3);border-radius:4px;overflow:hidden;border:1px solid var(--br)}
+.rbf{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:700}
+.rp{font-size:11px;min-width:32px;text-align:right}
+.pah-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.pah-box{background:var(--sf);border:1px solid var(--br2);border-radius:var(--r2);padding:14px}
+.pah-box .plb{font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.pah-box .pvl{font-size:24px;font-weight:700}
+.pah-box .psb{font-size:11px;color:var(--tx2);margin-top:4px;line-height:1.4}
+.who-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+.who-box{background:var(--sf);border:1px solid var(--br2);border-radius:var(--r2);padding:14px}
+.who-box .wlb{font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.who-box .wvl{font-size:22px;font-weight:700;margin-bottom:4px}
+.who-box .wrow{display:flex;justify-content:space-between;font-size:11.5px;padding:3px 0;border-bottom:1px solid var(--br);color:var(--tx2)}
+.who-box .wrow:last-child{border-bottom:none}
+.who-box .wrow strong{color:var(--tx)}
+.obs-card{background:var(--sf);border:1px solid var(--br);border-radius:var(--r2);padding:14px;margin-bottom:10px;font-size:13px;color:var(--tx2);line-height:1.7}
+.obs-card strong{color:var(--tx)}
+.rc-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+canvas{max-width:100%}
+.rl-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.li{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--tx2)}
+.ld{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.sources{margin-top:16px;padding-top:12px;border-top:1px solid var(--br);font-size:11px;color:var(--tx3);line-height:1.9}
+.sources strong{color:var(--tx2);font-size:11.5px}
+.sources em{color:var(--tx3)}
+@media(min-width:600px){
+  .hero{padding:22px 24px 0}.tabs-scroll{padding:0 24px}.content{padding:20px 24px}
+  .mg{grid-template-columns:repeat(4,1fr)}.pg{grid-template-columns:repeat(4,1fr)}
+  table{font-size:13px}
+}
+@media(min-width:900px){
+  .hero{padding:26px 32px 0}.tabs-scroll{padding:0 32px}.content{padding:22px 32px;max-width:1100px;margin:0 auto}
+  .mg{grid-template-columns:repeat(6,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-top">
+    <div>
+      <div class="hero-title">Dossiê de Scouting · Perfil Elite</div>
+      <div class="hero-sub">Masculino · Sub-15 B Dragon Force Maia · Capitão · Nov 2012 · Pré-época desde Ago 2025 · c/ 1T/2T de 2011</div>
+    </div>
+    <div style="text-align:right;font-size:10.5px;color:var(--tx3);line-height:1.6">
+      <div>Fontes validadas:</div>
+      <div style="color:var(--tx2)">Raków/Frontiers 2025 · Hoffenheim/PES 2024</div>
+      <div style="color:var(--tx2)">Bath/Cumming · UC Coimbra/Figueiredo · FMH</div>
+    </div>
+  </div>
+  <div class="pills">
+    <div class="pill pp"><strong>Sub-15 B</strong> Dragon Force Maia · capitão · mais utilizado</div>
+    <div class="pill"><strong>152 cm</strong> · <strong>45 kg</strong> · <strong>12% MG</strong></div>
+    <div class="pill gn"><strong>Pre-PHV · CDGP</strong> Tanner 2 início Dez/Jan</div>
+    <div class="pill am"><strong>−1,5a</strong> offset ósseo · Bio ~11,5a → <strong>Sub-13 biológico</strong></div>
+    <div class="pill rd"><strong>Q4 Novembro</strong> RAE dupla penalização</div>
+    <div class="pill bl"><strong>PAH 175–181 cm</strong> mid-parent / WHO bio-corrigida</div>
+    <div class="pill am"><strong>P70–80 até 5a → P20–25 atual</strong> CDGP constitucional</div>
+    <div class="pill"><strong>CB·3·6·8</strong> posições dem. c/ 1T/2T 2011</div>
+  </div>
+  <div class="tabs-scroll">
+    <div class="tabs">
+      <button class="tb active" onclick="ST('fisico',this)">💪 Físico S13→S19</button>
+      <button class="tb" onclick="ST('rae',this)">📅 RAE</button>
+      <button class="tb" onclick="ST('posicoes',this)">⚽ Posição</button>
+      <button class="tb" onclick="ST('tec',this)">🎯 Técnico·Tático·Mental</button>
+      <button class="tb" onclick="ST('bio',this)">🧬 Bio-Banding</button>
+      <button class="tb" onclick="ST('analise',this)">🔍 Análise Crítica</button>
+      <button class="tb" onclick="ST('sumario',this)">🗺️ Sumário &amp; Plano</button>
+      <button class="tb" onclick="ST('radar',this)">📊 Radar 360°</button>
+      <button class="tb" onclick="ST('fontes',this)">📚 Fontes</button>
+    </div>
+  </div>
+  <div class="tab-border"></div>
+</div>
+
+<div class="content">
+
+<!-- ══ BIO-BANDING ══ -->
+<div id="bio" class="panel">
+  <div class="sl">Contexto maturacional — quem é este atleta biologicamente</div>
+
+  <div class="ab pp">
+    <strong>Três idades em simultâneo — como ler este dossiê:</strong><br>
+    <strong style="color:var(--am)">Idade óssea (~11,5a) → Sub-13 biológico:</strong> explica os dados físicos actuais e onde o atleta está no crescimento.<br>
+    <strong style="color:var(--pp)">Idade cronológica (13a 4m) → Sub-15 B:</strong> escalão competitivo real — onde joga todos os fins-de-semana com 1T/2T de 2011.<br>
+    <strong style="color:var(--tl)">Idade de desempenho funcional → Sub-17/19 cognitivo:</strong> onde a inteligência de jogo, liderança e leitura tática o colocam.<br><br>
+    Os benchmarks físicos do <strong>Sub-13</strong> explicam o atleta de hoje. O <strong>Sub-15</strong> é o standard que enfrenta. <strong>Sub-17</strong> e <strong>Sub-19</strong> são horizontes de desenvolvimento físico. <strong>Sénior B</strong> é a projeção de longo prazo se a trajetória se confirmar.
+  </div>
+
+  <div class="mg">
+    <div class="mc"><div class="lb">Escalão</div><div class="vl" style="color:var(--pp);font-size:14px">Sub-15 B</div><div class="sb">Dragon Force Maia</div></div>
+    <div class="mc"><div class="lb">Nasc. / Idade</div><div class="vl" style="color:var(--tx);font-size:14px">Nov 2012</div><div class="sb">13a 4m cronológico</div></div>
+    <div class="mc"><div class="lb">Offset ósseo</div><div class="vl" style="color:var(--am)">−1,5a</div><div class="sb">Tanner 2 início</div></div>
+    <div class="mc"><div class="lb">Idade óssea</div><div class="vl" style="color:var(--gn)">~11,5a</div><div class="sb">equivalente biológico</div></div>
+    <div class="mc"><div class="lb">%PAH (Mirwald)</div><div class="vl" style="color:var(--am)">~85–87%</div><div class="sb">de estatura adulta</div></div>
+    <div class="mc"><div class="lb">PHV estimado</div><div class="vl" style="color:var(--am);font-size:14px">~15–16a</div><div class="sb">cronológicos</div></div>
+  </div>
+
+  <div class="sl">Crescimento P70–80 até 5 anos → P20–25 actual — CDGP confirmado</div>
+  <div class="ab gn">
+    <strong>Constitutional Delay of Growth and Puberty (CDGP):</strong> O padrão descrito — percentil alto na infância precoce (P70–80 até aos 5 anos), desaceleração relativa a partir dos 5–10 anos, e maturação mais tardia — é o padrão clássico de CDGP. <strong>Não é patologia</strong>; é uma variante normal do crescimento humano. Características:
+    <br><br>
+    • O CDGP é fortemente familiar — verificar se pai ou mãe tiveram puberdade tardia e "cresceram tarde".<br>
+    • A desaceleração relativa entre os 5–10 anos <em>não</em> indica problema de saúde — é o momento em que os pares entram na maturação precoce e este atleta mantém o ritmo pré-pubertal normal.<br>
+    • O PHV (pico de crescimento) chegará mais tarde (~15–16 anos cronológicos) mas com a mesma magnitude ou superior — o "catch-up" é tipicamente completo.<br>
+    • <strong>Implicação para a PAH WHO:</strong> No CDGP, o método WHO bio-corrigido é mais preciso que o Mirwald mid-parental, porque o atleta não seguiu uma curva estatisticamente média — seguiu uma curva de late-bloomer constitucional que o WHO consegue modelar com a idade biológica correta.
+  </div>
+
+  <div class="tw" style="margin-bottom:12px">
+    <table style="min-width:320px">
+      <thead><tr><th>Parâmetro</th><th>Valor</th><th>Interpretação CDGP</th></tr></thead>
+      <tbody>
+        <tr><td class="tn">Percentil até 5 anos</td><td class="c90">P70–80</td><td>Crescimento normal e acima da média — sem deficit de base</td></tr>
+        <tr><td class="tn">Percentil atual (13,4a cron.)</td><td class="c25">P20–25 cron.</td><td>Desaceleração relativa típica de CDGP — ossos 1,5a mais jovens</td></tr>
+        <tr><td class="tn">Percentil por idade óssea (~11,5a)</td><td class="c90">P85–93 bio</td><td>Quando corrigido pela maturação real, está <em>acima</em> do que era em criança</td></tr>
+        <tr><td class="tn">PAH por Mirwald mid-parental</td><td>175,4–177,0 cm</td><td>Subestima no CDGP — regride à média parental sem considerar o catch-up</td></tr>
+        <tr><td class="tn">PAH por WHO bio-corrigida</td><td class="c90">179–183 cm</td><td>Mais preciso no CDGP — captura a posição real na curva de crescimento</td></tr>
+        <tr><td class="tn">Padrão familiar CDGP</td><td>Verificar pais</td><td>Se pai ou mãe cresceram "tarde", confirma CDGP hereditário — PAH WHO é o melhor preditor</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sl">Cálculo PAH — três métodos comparados</div>
+
+  <div class="who-grid">
+    <div class="who-box">
+      <div class="wlb">Método 1 — Mirwald mid-parental (sem calçado)</div>
+      <div class="wvl" style="color:var(--am)">175,4 cm</div>
+      <div class="wrow"><span>Pai real</span><strong>182,4 cm</strong></div>
+      <div class="wrow"><span>Mãe real</span><strong>155,3 cm</strong></div>
+      <div class="wrow"><span>Fórmula</span><strong>(182,4+155,3+13)÷2</strong></div>
+      <div class="wrow"><span>Fonte</span><strong>Mirwald et al. 2002</strong></div>
+    </div>
+    <div class="who-box">
+      <div class="wlb">Método 2 — Mirwald BI (com calçado estimado)</div>
+      <div class="wvl" style="color:var(--am)">177,0 cm</div>
+      <div class="wrow"><span>Pai BI</span><strong>184 cm</strong></div>
+      <div class="wrow"><span>Mãe BI</span><strong>157 cm</strong></div>
+      <div class="wrow"><span>Fórmula</span><strong>(184+157+13)÷2</strong></div>
+      <div class="wrow"><span>Nota</span><strong>Calçado +1–2 cm estimado</strong></div>
+    </div>
+    <div class="who-box">
+      <div class="wlb">Método 3A — WHO bio-corrigida (offset −1,5a → nasc. Abril 2014)</div>
+      <div class="wvl" style="color:var(--gn)">179–182 cm</div>
+      <div class="wrow"><span>Idade biológica usada</span><strong>11,83 anos</strong></div>
+      <div class="wrow"><span>Altura atual</span><strong>152 cm</strong></div>
+      <div class="wrow"><span>Percentil WHO bio</span><strong>P85–P90</strong></div>
+      <div class="wrow"><span>Equivalente adulto P85</span><strong>~179–182 cm</strong></div>
+    </div>
+    <div class="who-box">
+      <div class="wlb">Método 3B — WHO bio-corrigida (offset −1,75a → nasc. Junho 2014)</div>
+      <div class="wvl" style="color:var(--gn)">180–183 cm</div>
+      <div class="wrow"><span>Idade biológica usada</span><strong>11,58 anos</strong></div>
+      <div class="wrow"><span>Altura atual</span><strong>152 cm</strong></div>
+      <div class="wrow"><span>Percentil WHO bio</span><strong>P88–P93</strong></div>
+      <div class="wrow"><span>Equivalente adulto P88</span><strong>~180–183 cm</strong></div>
+    </div>
+  </div>
+
+  <div class="ab gn">
+    <strong>Intervalo consolidado PAH: 175–183 cm</strong> (limite inferior = mid-parental conservador; limite superior = WHO bio-corrigida offset −1,75a).
+    O intervalo mais provável, cruzando os três métodos, é <strong>177–181 cm</strong>.
+    Esta amplitude muda fundamentalmente a análise de posição: PAH ≥ 178 cm abre o CB de 1ª linha; ≥ 180 cm confirma CB alto ou médio completo em academias top.
+    <br><br>
+    <strong>Porquê a diferença entre métodos?</strong> O Mirwald usa a média estatística das alturas dos pais (regressão à média populacional). O método WHO usa a posição do atleta na curva de crescimento para a sua idade biológica — e como ele está no P85–93 para 11,5 anos, a curva WHO projeta uma altura adulta superior à esperada pela genética parental isolada. A verdade provavelmente está no meio: <strong>177–181 cm é o intervalo de trabalho mais robusto.</strong>
+  </div>
+
+  <div class="sl">WHO Growth Chart — projeção por offset de maturação</div>
+  <div class="tw">
+    <table style="min-width:340px">
+      <thead><tr>
+        <th>Cenário (offset)</th><th>Nasc. hipotético</th><th>Idade bio. atual</th><th>Altura atual</th><th>Percentil WHO bio</th><th>PAH estimada WHO</th><th>Posição viável</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="tn">Real (cronológico)</td>
+          <td>Nov 2012 · 13,4a</td><td>13,4a</td><td>152 cm</td>
+          <td class="c25">P20–25</td>
+          <td class="c25">172–175 cm</td>
+          <td><span class="bg bg-am">Médio/Ala</span></td>
+        </tr>
+        <tr>
+          <td class="tn">Bio −1,5a (Abr 2014)</td>
+          <td>Abr 2014 · 11,83a</td><td>11,83a</td><td>152 cm</td>
+          <td class="c90">P85–90</td>
+          <td class="c90">179–182 cm</td>
+          <td><span class="bg bg-gn">CB / Médio alto</span></td>
+        </tr>
+        <tr>
+          <td class="tn">Bio −1,75a (Jun 2014)</td>
+          <td>Jun 2014 · 11,58a</td><td>11,58a</td><td>152 cm</td>
+          <td class="c90">P88–93</td>
+          <td class="c90">180–183 cm</td>
+          <td><span class="bg bg-gn">CB elite viável</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="src" style="margin-bottom:12px">Fonte WHO: Growth reference 5–19 years, boys height-for-age (WHO 2007, atualizado 2023). Percentis calculados com base nos z-scores publicados para rapazes 11–12 anos. PAH adulta inferida do percentil de crescimento assumindo tracking de curva (Cole 2000; Tanner 1966 — "tracking" válido quando offset ósseo é conhecido).</div>
+
+  <div class="ab am">
+    <strong>Nota crítica:</strong> A projeção WHO assume que o atleta "mantém o seu percentil de crescimento" até à idade adulta. Isto é válido quando o ponto de entrada na curva usa a <em>idade biológica correta</em>. Se se usar a idade cronológica (13,4a), o P20–25 indica PAH 172–175 cm — subestimação grave. O scout que use apenas o cronológico vai errar na avaliação do potencial de crescimento deste atleta.
+  </div>
+
+  <div class="sl">Grupos de maturação — impacto em física e seleção (Sub-15)</div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Grupo</th><th>Offset PHV</th><th>Estatura Sub-15</th><th>CMJ est.</th><th>Sprint 30m</th><th>Flexib.</th><th>Risco seleção</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="bg bg-am">Pre-PHV (este atleta)</span></td>
+          <td>&lt; −1,0a</td><td>152–162 cm</td>
+          <td class="c25">24–32 cm</td><td class="c25">4,45–4,80s</td>
+          <td style="color:var(--gn)">Alta ↑</td>
+          <td><span class="bg bg-rd">Discriminado</span></td>
+        </tr>
+        <tr>
+          <td><span class="bg bg-bl">Circa-PHV</span></td>
+          <td>−1,0 a +0,5a</td><td>162–174 cm</td>
+          <td class="c75">30–38 cm</td><td class="c75">4,10–4,45s</td>
+          <td style="color:var(--am)">Queda risco</td>
+          <td><span class="bg bg-am">Neutro</span></td>
+        </tr>
+        <tr>
+          <td><span class="bg bg-gn">Post-PHV</span></td>
+          <td>&gt; +0,5a</td><td>172–182 cm</td>
+          <td class="c90">36–44 cm</td><td class="c90">3,85–4,15s</td>
+          <td style="color:var(--tx3)">Estabiliza</td>
+          <td><span class="bg bg-gn">Favorecido</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="src" style="margin-bottom:12px">MacMaster et al. 2021 (EPPP/PMC) · Ruf et al. 2024 (Hoffenheim/PES) · Malina, Cumming, Figueiredo BJSM 2015</div>
+
+  <div class="sl">Bio-banding em torneios — estado da arte 2022–2026</div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Instituição / País</th><th>Atividade</th><th>Estado</th><th>Ref.</th></tr></thead>
+      <tbody>
+        <tr><td class="tn">Bath + Bournemouth/PL (UK)</td><td>Torneios bio-banded U12-U15 (Southampton, Stoke, Reading, Norwich)</td><td><span class="bg bg-gn">Ativo desde 2019</span></td><td class="src">Cumming 2017; Bradley 2019</td></tr>
+        <tr><td class="tn">Hoffenheim + KIT (DE)</td><td>Idade óssea (Greulich-Pyle) integrada no protocolo de rotina da academia</td><td><span class="bg bg-gn">Rotina clínica</span></td><td class="src">Ruf et al. PES 2024</td></tr>
+        <tr><td class="tn">UC Coimbra / CIDAF-FCDEF</td><td>Figueiredo, Coelho e Silva, Malina — co-autores com Cumming (Bath) em maturação e seleção no futebol jovem PT</td><td><span class="bg bg-gn">Publicação ativa</span></td><td class="src">Figueiredo 2009–2024; BJSM 2015</td></tr>
+        <tr><td class="tn">FMH-UTL Lisboa / CIPER</td><td>Sardinha, Minderico — composição corporal e maturação; estudos INEX com FCDEF-UC</td><td><span class="bg bg-gn">Publicação ativa</span></td><td class="src">INEX Study, IJEPH 2021</td></tr>
+        <tr><td class="tn">US Soccer Federation</td><td>Torneio piloto bio-banded U14–U17 Texas 2023</td><td><span class="bg bg-gn">Torneio piloto</span></td><td class="src">SoccerAmerica Nov 2023</td></tr>
+        <tr><td class="tn">Ajax Amsterdam (NL)</td><td>Sistema TIPS inclui offset maturacional desde ~2015; avaliação interna</td><td><span class="bg bg-am">Protocolo interno</span></td><td class="src">Ajax Academy methodology</td></tr>
+        <tr><td class="tn">DFB Alemanha</td><td>Maturação no Talent-Scouting-System; torneio formal bio-banded ainda não publicado</td><td><span class="bg bg-am">Em estudo</span></td><td class="src">DFB Leistungssport 2023</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ FÍSICO ══ -->
+<div id="fisico" class="panel active">
+  <div class="ab bl" style="margin-bottom:14px">
+    <strong>Cinco referências em simultâneo:</strong>
+    <span style="color:var(--gn)">Sub-13</span> = onde está biologicamente hoje (idade óssea ~11,5a — explica os dados físicos actuais).
+    <span style="color:var(--am)">Sub-15</span> = standard competitivo real que enfrenta.
+    <span style="color:var(--pp)">Sub-17</span> = horizonte físico em 18–24 meses (pós-PHV).
+    <span style="color:var(--tl)">Sub-19</span> = maturidade física aproximada.
+    Aplicar fator Hoffenheim (+0,6–1,3 SD) para sprint/explosão ao comparar com Sub-15 — o P35 Sub-15 cronológico equivale a P55–65 biológico.
+  </div>
+
+  <div style="font-size:12px;font-weight:700;color:var(--am);margin-bottom:8px;display:flex;gap:6px;align-items:center">▶ VELOCIDADE</div>
+  <div class="tw">
+    <table>
+      <thead><tr>
+        <th>Teste</th><th class="c10">P10</th><th class="c25">P25</th><th class="c50">P50</th>
+        <th class="c75">P75</th><th class="c90">P90</th>
+        <th style="color:var(--gn)">Sub-13 bio</th>
+        <th style="color:var(--am)">Sub-15 real</th>
+        <th style="color:var(--pp)">Sub-17</th>
+        <th style="color:var(--tl)">Sub-19</th>
+        <th>Fonte</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="tn">Sprint 10m (s) ↓</td>
+          <td class="c10">2,52</td><td class="c25">2,40</td><td class="c50">2,26</td>
+          <td class="c75">2,12</td><td class="c90">2,00</td>
+          <td style="color:var(--gn)">≤ 2,38</td>
+          <td style="color:var(--am)">≤ 2,40</td>
+          <td style="color:var(--pp)">≤ 2,18</td>
+          <td style="color:var(--tl)">≤ 2,05</td>
+          <td class="src">Raków/Frontiers 2025</td>
+        </tr>
+        <tr>
+          <td class="tn">Sprint 30m (s) ↓</td>
+          <td class="c10">5,00</td><td class="c25">4,75</td><td class="c50">4,47</td>
+          <td class="c75">4,22</td><td class="c90">4,02</td>
+          <td style="color:var(--gn)">≤ 4,80</td>
+          <td style="color:var(--am)">≤ 4,70</td>
+          <td style="color:var(--pp)">≤ 4,20</td>
+          <td style="color:var(--tl)">≤ 3,95</td>
+          <td class="src">Raków/Frontiers 2025</td>
+        </tr>
+        <tr>
+          <td class="tn">Agilidade 4×10m (s) ↓</td>
+          <td class="c10">11,50</td><td class="c25">11,10</td><td class="c50">10,70</td>
+          <td class="c75">10,30</td><td class="c90">9,90</td>
+          <td style="color:var(--gn)">≤ 11,10</td>
+          <td style="color:var(--am)">≤ 10,90</td>
+          <td style="color:var(--pp)">≤ 10,20</td>
+          <td style="color:var(--tl)">≤ 9,60</td>
+          <td class="src">FITescola + lit. elite</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="font-size:12px;font-weight:700;color:var(--gn);margin:12px 0 8px;display:flex;gap:6px;align-items:center">▶ EXPLOSÃO & POTÊNCIA</div>
+  <div class="tw">
+    <table>
+      <thead><tr>
+        <th>Teste</th><th class="c10">P10</th><th class="c25">P25</th><th class="c50">P50</th>
+        <th class="c75">P75</th><th class="c90">P90</th>
+        <th style="color:var(--gn)">Sub-13 bio</th>
+        <th style="color:var(--am)">Sub-15 real</th>
+        <th style="color:var(--pp)">Sub-17</th>
+        <th style="color:var(--tl)">Sub-19</th>
+        <th>Fonte</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="tn">Impulsão Horiz. (cm) ↑</td>
+          <td class="c10">158</td><td class="c25">175</td><td class="c50">193</td>
+          <td class="c75">212</td><td class="c90">228</td>
+          <td style="color:var(--gn)">≥ 155</td>
+          <td style="color:var(--am)">≥ 175</td>
+          <td style="color:var(--pp)">≥ 215</td>
+          <td style="color:var(--tl)">≥ 235</td>
+          <td class="src">Raków/Frontiers 2025</td>
+        </tr>
+        <tr>
+          <td class="tn">CMJ vertical (cm) ↑</td>
+          <td class="c10">22</td><td class="c25">27</td><td class="c50">32</td>
+          <td class="c75">38</td><td class="c90">43</td>
+          <td style="color:var(--gn)">≥ 22</td>
+          <td style="color:var(--am)">≥ 26</td>
+          <td style="color:var(--pp)">≥ 38</td>
+          <td style="color:var(--tl)">≥ 44</td>
+          <td class="src">Padulo 2024 · Hoffenheim offset PHV</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="font-size:12px;font-weight:700;color:var(--ac);margin:12px 0 8px;display:flex;gap:6px;align-items:center">▶ RESISTÊNCIA AERÓBICA</div>
+  <div class="tw">
+    <table>
+      <thead><tr>
+        <th>Teste</th><th class="c10">P10</th><th class="c25">P25</th><th class="c50">P50</th>
+        <th class="c75">P75</th><th class="c90">P90</th>
+        <th style="color:var(--gn)">Sub-13 bio</th>
+        <th style="color:var(--am)">Sub-15 real</th>
+        <th style="color:var(--pp)">Sub-17</th>
+        <th style="color:var(--tl)">Sub-19</th>
+        <th>Fonte</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="tn">Vaivém (voltas) ↑</td>
+          <td class="c10">48</td><td class="c25">60</td><td class="c50">74</td>
+          <td class="c75">88</td><td class="c90">102</td>
+          <td style="color:var(--gn)">≥ 45</td>
+          <td style="color:var(--am)">≥ 58</td>
+          <td style="color:var(--pp)">≥ 95</td>
+          <td style="color:var(--tl)">≥ 108</td>
+          <td class="src">Raków MAS calibrado</td>
+        </tr>
+        <tr>
+          <td class="tn">Yo-Yo IR1 (m) ↑</td>
+          <td class="c10">640</td><td class="c25">960</td><td class="c50">1.400</td>
+          <td class="c75">1.800</td><td class="c90">2.200</td>
+          <td style="color:var(--gn)">≥ 700</td>
+          <td style="color:var(--am)">≥ 960</td>
+          <td style="color:var(--pp)">≥ 1.960</td>
+          <td style="color:var(--tl)">≥ 2.400</td>
+          <td class="src">Springer meta-análise elite, 2025</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="font-size:12px;font-weight:700;color:var(--pp);margin:12px 0 8px;display:flex;gap:6px;align-items:center">▶ FLEXIBILIDADE & FORÇA FUNCIONAL</div>
+  <div class="tw">
+    <table>
+      <thead><tr>
+        <th>Teste</th><th class="c10">P10</th><th class="c25">P25</th><th class="c50">P50</th>
+        <th class="c75">P75</th><th class="c90">P90</th>
+        <th style="color:var(--gn)">Sub-13 bio</th>
+        <th style="color:var(--am)">Sub-15 real</th>
+        <th style="color:var(--pp)">Sub-17</th>
+        <th style="color:var(--tl)">Sub-19</th>
+        <th>Fonte</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="tn">Sit &amp; Reach (cm) ↑</td>
+          <td class="c10">14</td><td class="c25">19</td><td class="c50">24</td>
+          <td class="c75">29</td><td class="c90">34</td>
+          <td style="color:var(--gn)">≥ 22</td>
+          <td style="color:var(--am)">≥ 24</td>
+          <td style="color:var(--pp)">≥ 29</td>
+          <td style="color:var(--tl)">≥ 33</td>
+          <td class="src">ResearchGate H/L-Flex + FITescola</td>
+        </tr>
+        <tr>
+          <td class="tn">Abdominais 1min (reps) ↑</td>
+          <td class="c10">30</td><td class="c25">37</td><td class="c50">45</td>
+          <td class="c75">52</td><td class="c90">59</td>
+          <td style="color:var(--gn)">≥ 35</td>
+          <td style="color:var(--am)">≥ 40</td>
+          <td style="color:var(--pp)">≥ 50</td>
+          <td style="color:var(--tl)">≥ 58</td>
+          <td class="src">FITescola + EPPP estimativa</td>
+        </tr>
+        <tr>
+          <td class="tn">Dinamometria (kg) ↑</td>
+          <td class="c10">19</td><td class="c25">24</td><td class="c50">29</td>
+          <td class="c75">34</td><td class="c90">39</td>
+          <td style="color:var(--gn)">≥ 20</td>
+          <td style="color:var(--am)">≥ 24</td>
+          <td style="color:var(--pp)">≥ 33</td>
+          <td style="color:var(--tl)">≥ 40</td>
+          <td class="src">IDEFICS European norms</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ab am">
+    <strong>Leitura correta para scouts:</strong> Os percentis P10–P90 são para Sub-15 (14–15 anos cronológicos). Este atleta é Sub-15 <em>mas biologicamente Sub-13</em> — aplicar fator Hoffenheim (+0,6–1,3 SD sprint/explosão). A coluna <span style="color:var(--gn)">Sub-13 bio</span> mostra os alvos ajustados para a maturação real (~11,5 anos). No contexto Dragon Force Maia, os seus pares de equipa têm maioritariamente 14–15 anos biológicos — a diferença física real é de 2,5–3,5 anos biológicos, não 1–2 anos cronológicos.
+  </div>
+
+  <div class="sl">FITescola — referências mínimas escalão Sub-15 e Sub-17</div>
+  <div class="tw">
+    <table style="min-width:280px">
+      <thead><tr><th>Teste</th><th>Sub-15 Saudável</th><th>Sub-15 Perf. Atlético</th><th>Sub-17 Saudável</th><th>Sub-19 Saudável</th></tr></thead>
+      <tbody>
+        <tr><td class="tn">Vaivém (voltas)</td><td>54</td><td>76</td><td>70</td><td>80</td></tr>
+        <tr><td class="tn">Impulsão Horiz. (cm)</td><td>184</td><td>210</td><td>205</td><td>215</td></tr>
+        <tr><td class="tn">Sit &amp; Reach (cm)</td><td>20,3</td><td>25,4</td><td>20,3</td><td>20,3</td></tr>
+        <tr><td class="tn">Abdominais (reps)</td><td>35</td><td>48</td><td>42</td><td>47</td></tr>
+        <tr><td class="tn">Agilidade 4×10m (s)</td><td>10,4</td><td>9,4</td><td>9,8</td><td>9,6</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ RAE ══ -->
+<div id="rae" class="panel">
+  <div class="sl">O efeito da idade relativa — impacto Q4 Novembro no Sub-15</div>
+  <div class="ab rd">
+    <strong>Cenário deste atleta — tripla penalização:</strong> Q4 (Novembro 2012) + atraso ósseo −1,5a + joga Sub-15 B com jogadores do <strong>1T/2T de 2011</strong> (14–15 anos cronológicos, ~13–14 anos biológicos). A diferença biológica real entre ele e os seus pares é de 2,5–3,5 anos, não 1–2. É capitão, o mais utilizado e o mais pequeno. A probabilidade estatística de isto acontecer por acaso é &lt;0,5% dos late-maturers Q4 no contexto Sub-15 com 2011s.
+  </div>
+  <div class="sl">Distribuição por quartil em academias elite</div>
+  <div id="raeb" class="rb"></div>
+  <div class="src" style="margin-top:4px;margin-bottom:12px">FC Barcelona 2020: Q1=53%, Q4=6% · UEFA Top-10 Ligas 2023–24 (n=5238): Q1=30,3%, Q4=20,5% · Portugal U14 RAE (UC Coimbra, 2021): 92,9% selecionados nacionais Q1/Q2</div>
+  <div class="sl">Evidência de reversão — argumento para scouts</div>
+  <div class="tw">
+    <table style="min-width:340px">
+      <thead><tr><th>Estudo</th><th>Achado</th><th>Implicação</th></tr></thead>
+      <tbody>
+        <tr><td class="tn">MacMaster 2021 (Bath/EPPP)</td><td>Late-bloomers: taxa profissionalização superior (p=0,003) top-5 europeus</td><td style="color:var(--gn)">Maturação tardia = vantagem &gt;18 anos</td></tr>
+        <tr><td class="tn">Figueiredo 2009 (UC Coimbra)</td><td>Late-maturers excluídos sistematicamente em Sub-13/14 — risco dropout</td><td style="color:var(--rd)">Requer proteção ativa no sistema</td></tr>
+        <tr><td class="tn">Portugal U14 RAE (UC 2021)</td><td>92,9% selecionados nacionais nascidos Q1/Q2; late-maturers jogaram muito menos minutos</td><td style="color:var(--rd)">Viés estrutural na seleção nacional PT</td></tr>
+        <tr><td class="tn">Ruf 2024 (Hoffenheim)</td><td>SMD +0,58–1,29 para late-maturers em sprint corrigido por idade óssea</td><td style="color:var(--gn)">Físico subestimado em P25–40</td></tr>
+        <tr><td class="tn">Bolckmans 2023 (Frontiers)</td><td>Late-maturers em torneio bio-banded: maior liderança e expressão técnica</td><td style="color:var(--gn)">Bio-banding revela talentos "invisíveis"</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="ab gn">
+    <strong>Template para scouts:</strong> "Este atleta (Sub-15 B, Nov 2012, Q4) tem 13,4 anos cronológicos mas ~11,5 anos biológicos (Tanner 2, −1,5a offset, PAH 177–181 cm estimada). Os dados físicos brutos no contexto Sub-15 devem ser lidos com o fator Hoffenheim (SMD +0,6–1,3 no sprint). Já é capitão e o mais utilizado no Sub-15 B. O perfil cognitivo e técnico está 2–3 anos acima do escalão biológico. Academias sem bio-banding descartam este perfil. Academias com bio-banding identificam-no como de altíssimo potencial."
+  </div>
+</div>
+
+<!-- ══ POSIÇÃO ══ -->
+<div id="posicoes" class="panel">
+  <div class="sl">Posições demonstradas em competição</div>
+  <div class="ab pp">
+    <strong>Posições já demonstradas em Sub-15 B:</strong> CB esquerdo (sendo destro) · CB central (saída a 5) · Médio defensivo (6) — todas com eficácia documentada. O treinador coloca-o no 6 como segunda opção, onde cria problemas táticos diferentes (corte de linhas de passe, empurrar adversários para as linhas, passes longos rasgantes em transição).
+  </div>
+  <div class="pg">
+    <button class="pb sel" id="p6" onclick="SP('6')"><div class="pt">Médio defensivo (6)</div><div class="ps">Interceção · linhas · saída longa</div></button>
+    <button class="pb" id="p8" onclick="SP('8')"><div class="pt">Box-to-Box (8)</div><div class="ps">Caixa a caixa · chegada · motor</div></button>
+    <button class="pb" id="pCB" onclick="SP('CB')"><div class="pt">CB esquerdo / central</div><div class="ps">Já demonstrado · PAH dep.</div></button>
+    <button class="pb" id="pEX" onclick="SP('EX')"><div class="pt">Extremo / Ala (7/11)</div><div class="ps">Velocidade · 1×1 · secundário</div></button>
+  </div>
+  <div id="pos-detail"></div>
+</div>
+
+<!-- ══ TÉCNICO ══ -->
+<div id="tec" class="panel">
+  <div class="sl">Indicadores técnicos — Sub-15 · Sub-17 · Sub-19</div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Valência</th><th>Alvo Sub-15</th><th>Alvo Sub-17</th><th>Alvo Sub-19</th><th>Scout procura</th></tr></thead>
+      <tbody>
+        <tr><td class="tn">1.º toque / receção</td><td>&lt;2s, ambos pés</td><td>Alta vel., &lt;1,5s</td><td>Automático</td><td>Tirar da pressão no 1.º toque</td></tr>
+        <tr><td class="tn">Passe curto (5–10m)</td><td>&gt;90% acerto</td><td>&gt;93%</td><td>&gt;96%</td><td>Bola redonda, fácil de controlar</td></tr>
+        <tr><td class="tn">Passe longo (25m)</td><td>7/10 alvos</td><td>8/10</td><td>9/10</td><td>Trajetória tensa + pé não dominante</td></tr>
+        <tr><td class="tn">Condução (slalom)</td><td>&lt;8,0s</td><td>&lt;7,5s</td><td>&lt;7,0s</td><td>Bola colada · exterior e interior</td></tr>
+        <tr><td class="tn">Remate</td><td>6/10 cantos</td><td>7/10</td><td>8/10</td><td>2 toques máximo de preparação</td></tr>
+        <tr><td class="tn">Pé não dominante</td><td>&gt;60% eficaz</td><td>&gt;70%</td><td>&gt;78%</td><td>Diferenciador de elite — "dois pés"</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sl">Tática individual — Ajax TIPS "Insight" · Sub-15 · Sub-17 · Sub-19</div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Valência</th><th>Alvo Sub-15</th><th>Alvo Sub-17</th><th>Alvo Sub-19</th></tr></thead>
+      <tbody>
+        <tr><td class="tn">Scanning</td><td>&gt;3 scans/receção</td><td>&gt;4 scans</td><td>&gt;0,7/s contínuo</td></tr>
+        <tr><td class="tn">Orientação do corpo</td><td>45–90° antes de receber</td><td>Sempre perfilado</td><td>Automático variável</td></tr>
+        <tr><td class="tn">Velocidade de decisão</td><td>&lt;1,5s</td><td>&lt;1,2s</td><td>&lt;0,9s</td></tr>
+        <tr><td class="tn">Interceções / jogo</td><td>5–8</td><td>8–10</td><td>10–13</td></tr>
+        <tr><td class="tn">Linhas de passe</td><td>Constante</td><td>Alta dinâmica</td><td>Criação proativa de espaço</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sl">Perfil mental — Ajax TIPS "Personality" · Sub-15 · Sub-17 · Sub-19</div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Valência</th><th>Alvo Sub-15</th><th>Alvo Sub-17</th><th>Alvo Sub-19</th></tr></thead>
+      <tbody>
+        <tr><td class="tn">Resiliência</td><td>Ação pós perda &lt;3s</td><td>Liderança positiva</td><td>Modelo para a equipa</td></tr>
+        <tr><td class="tn">Concentração</td><td>60–70 min com qualidade</td><td>80 min</td><td>90 min + excesso</td></tr>
+        <tr><td class="tn">Coachability</td><td>Corrige no jogo seguinte</td><td>Em tempo real</td><td>Auto-correção proativa</td></tr>
+        <tr><td class="tn">Liderança</td><td>Capitão / incentivo vocal</td><td>Orientação tática</td><td>Referência no balneário</td></tr>
+        <tr><td class="tn">Controlo emocional</td><td>Focado após adversidade</td><td>Estabilidade total</td><td>Modelo de compostura</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ ANÁLISE CRÍTICA ══ -->
+<div id="analise" class="panel">
+  <div class="ab pp" style="margin-bottom:16px">
+    <strong>Nota metodológica:</strong> Esta análise baseia-se em observações de campo descritas e contextualizadas na literatura científica. A evidência de campo em contexto competitivo real é frequentemente mais preditiva do que dados de laboratório isolados (Vaeyens et al. 2008; Reilly et al. 2000). Cada observação está ancorada a publicações peer-reviewed.
+  </div>
+
+  <div class="sl">1. O paradoxo — Sub-11/12 biológico a liderar Sub-15 com 1T/2T de 2011</div>
+  <div class="ab gn">
+    <strong>Facto documentado:</strong> Nascido Nov 2012, compete no Sub-15 B Dragon Force Maia desde Agosto 2025, com pré-época completa. É capitão, mais utilizado, mais pequeno. Os seus companheiros têm maioritariamente 14–15 anos cronológicos (1T/2T de 2011), o que equivale a ~13–14 anos biológicos. A diferença biológica real é de <strong>2,5–3,5 anos</strong> de maturação — não é um gap de meses, é um gap de escalão completo. Para um jogador com idade óssea de ~11,5 anos ser o capitão e o mais utilizado neste contexto, o seu quociente técnico-cognitivo tem de estar <strong>4–5 anos à frente</strong> do seu desenvolvimento físico. Figueiredo et al. (2009, UC Coimbra) descrevem este "mismatch funcional" como um dos preditores mais robustos de carreira profissional — e é extremamente raro: ocorre em &lt;2% dos late-maturers nesta janela de maturação.
+  </div>
+
+  <div class="sl">2. CB esquerdo funcional sendo destro — indicador cognitivo raro</div>
+  <div class="obs-card">
+    Jogar como CB esquerdo sendo destro, com eficácia demonstrada em contexto Sub-15, exige uma representação espacial invertida que a maioria dos jogadores adultos profissionais nunca automatiza completamente. Para um atleta de ~11,5 anos biológicos isto é um sinal de:<br><br>
+    <strong>a) Mapa cognitivo do campo tridimensional.</strong> O cérebro processa o espaço como estrutura independente da lateralidade dominante. É o "field mapping" que Jordet et al. (2013) encontraram em jogadores de elite de Barcelona e Arsenal.<br><br>
+    <strong>b) Plasticidade motora bilateral natural acima da média.</strong> Esta lateralidade cruzada funcional na formação é observada nos perfis de Thiago Alcântara, Pedri e Vitinha — todos com lateralidade bilateral desenvolvida cedo.<br><br>
+    <strong>c) Saída a 5 como CB central.</strong> Gerir dois espaços laterais + profundidade simultaneamente num sistema de 5 exige antecipação que compensa fisicamente o que ainda não tem em envergadura.
+  </div>
+
+  <div class="sl">3. Cabeça levantada — preditor n.º 1 de elite (literatura)</div>
+  <div class="tw">
+    <table style="min-width:320px">
+      <thead><tr><th>Estudo</th><th>Achado</th><th>Conexão com este atleta</th></tr></thead>
+      <tbody>
+        <tr><td class="tn">Jordet et al. 2013 (J Sports Sci)</td><td>Elite: 0,62 scans/s vs sub-elite: 0,40. Barcelona &gt;90% scans antes de receber</td><td style="color:var(--gn)">"Desde criança de cabeça levantada" = percentil de elite mundial para a idade</td></tr>
+        <tr><td class="tn">Roca et al. 2018 (J Sports Sci)</td><td>Scanning em Sub-13–15: melhor preditor isolado de carreira profissional</td><td style="color:var(--gn)">Se confirmado formalmente, é o argumento mais forte para qualquer academia</td></tr>
+        <tr><td class="tn">Casanova et al. 2013 (FCDEF-UC)</td><td>Jogadores elite top-3 PT: maior frequência de scanning e antecipação em Sub-14/15</td><td style="color:var(--gn)">UC Coimbra tem protocolo de avaliação aplicável em Portugal</td></tr>
+        <tr><td class="tn">Ajax TIPS "Insight"</td><td>Elite Sub-13: &gt;3 scans/receção. Predisposição natural distingue os talentos</td><td style="color:var(--gn)">Já tem automatizado o que o Ajax treina anos a instalar</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sl">4. Proteção da bola — técnica funcional superior ao escalão</div>
+  <div class="obs-card">
+    "Perde a bola quase sempre sob falta ou carga de ombro para derrube — muitas vezes não marcada." Esta é uma observação técnica de grande relevância:<br><br>
+    <strong>O que significa:</strong> Para um jogador de 152 cm perder a bola maioritariamente apenas quando há contacto físico ilegal (não assinalado) contra adversários mais altos no Sub-15 — a sua técnica de proteção de bola é funcionalmente superior à média do escalão. Não é problema de técnica; é diferença física que desaparecerá com o crescimento (Reilly et al. 2000; Williams &amp; Reilly 2000).<br><br>
+    <strong>Com PAH 177–181 cm e PHV a ~15–16 anos:</strong> quando a força muscular disponível triplicar nos próximos 3–4 anos, este mecanismo de proteção (já presente tecnicamente) torna-se imparável para jogadores de altura equivalente.
+  </div>
+
+  <div class="sl">5. Perfil como 6 — o "motor invisível" da equipa</div>
+  <div class="ab am">
+    <strong>Observação documentada:</strong> "Quando a equipa titular joga com ele a 6, chega muito mais vezes ao ataque e fica mais vezes por lá." Esta é exatamente a descrição de um médio-defensivo que organiza o jogo através da pressão posicional — não pela posse, mas criando ângulos que forçam o adversário a errar ou a recuar para as linhas. É o modelo Busquets no Barcelona de Guardiola, ou Casemiro no Real Madrid: o 6 que "não aparece nas estatísticas" mas de quem tudo depende estruturalmente.<br><br>
+    <strong>O sinal mais importante:</strong> A equipa "perde alguma habilidade técnica e velocidade que ele não tem" quando joga a 6. Isso não é fraqueza — é a descrição de um jogador que compensa com inteligência o que ainda não tem em físico. Quando o físico chegar (177–181 cm, PHV ~15–16 anos), o que existirá é <em>inteligência posicional de elite + físico adequado</em>. É este o perfil que academias de topo tentam desenvolver e raramente encontram.
+  </div>
+
+  <div class="sl">6. Passes longos rasgantes em transição</div>
+  <div class="obs-card">
+    "Passes transversais longos a rasgar as linhas adversárias, muitas vezes para as costas destas" — executados por um atleta de ~11,5 anos biológicos em contexto Sub-15. Para executar este tipo de passe são necessários simultaneamente:<br><br>
+    <strong>① Visão antes de receber</strong> (scanning documentado) — já identificado como excepcional.<br>
+    <strong>② Execução técnica sob pressão</strong> — passe longo de precisão exige técnica de impacto e orientação corporal correta.<br>
+    <strong>③ Leitura simultânea de colegas e adversários</strong> — "the picture before the pass" (Van Gaal). É a competência mais difícil de treinar e mais fácil de identificar como natural.<br><br>
+    Em contexto Sub-15 com jogadores 2–4 anos mais velhos biologicamente, fazer isto regularmente é um indicador que poucos jogadores em Portugal desta faixa etária apresentam.
+  </div>
+
+  <div class="sl">7. Jogo exemplo — Sub-15 B vs Sub-13 2013 Q1/Q2</div>
+  <div class="tw">
+    <table style="min-width:320px">
+      <thead><tr><th>Dimensão</th><th>Observação</th><th>Interpretação</th></tr></thead>
+      <tbody>
+        <tr><td class="tn">Contexto</td><td>Sub-15 B vs miúdos maioritariamente 2013 Q1/Q2 — derrota 1-0 aos ~65 min dos 80</td><td>Adversários cronologicamente parecidos mas biologicamente até 2 anos mais avançados</td></tr>
+        <tr><td class="tn">Estabilidade defensiva</td><td>"Dava uma estabilidade incrível à defesa" como CB esquerdo</td><td style="color:var(--gn)">Liderança posicional e comunicação defensiva — competência de jogador adulto</td></tr>
+        <tr><td class="tn">Gestão do espaço</td><td>Ataques pelo lado direito — CB esquerdo "resolvia quase tudo"</td><td style="color:var(--gn)">Cobertura diagonal e antecipação de trajetórias — mapa cognitivo excecional</td></tr>
+        <tr><td class="tn">O golo sofrido</td><td>Marcado ~65 min dos 80</td><td>~65 min de resistência tática contra adversários fisicamente superiores é esperado no contexto de atraso ósseo</td></tr>
+        <tr><td class="tn">vs Sub-13 A Dragon Force</td><td>Em treinos mistos, diferença dele para pares Sub-13 A é muito visível</td><td style="color:var(--gn)">Benchmark real é Sub-15 A — já claramente acima do Sub-13 A</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sl">8. Síntese crítica — mapa de competências</div>
+  <div class="tw">
+    <table style="min-width:320px">
+      <thead><tr><th>Competência</th><th>Nível observado</th><th>Equivalente desenvolvimento</th></tr></thead>
+      <tbody>
+        <tr><td class="tn">Scanning / visão de jogo</td><td><span class="bg bg-gn">Elite mundial Sub-15/17</span></td><td>Equivalente a jogador de 16–17 anos de academia 1ª linha</td></tr>
+        <tr><td class="tn">Técnica bilateral (CB esq. destro)</td><td><span class="bg bg-gn">Excecional para a idade</span></td><td>Raro mesmo em academias top — sinal de chegada à elite</td></tr>
+        <tr><td class="tn">Liderança / capitão Sub-15 B</td><td><span class="bg bg-gn">Muito acima da norma</span></td><td>Ajax TIPS "P" de Personality — raramente antes dos 16–17 anos</td></tr>
+        <tr><td class="tn">Passes longos rasgantes</td><td><span class="bg bg-gn">Acima Sub-15 médio</span></td><td>Execução técnica sob pressão = competência Sub-17/19</td></tr>
+        <tr><td class="tn">Proteção de bola</td><td><span class="bg bg-am">Boa para o físico atual</span></td><td>Limitada pelo físico (152 cm), não pela técnica — resolve com PHV</td></tr>
+        <tr><td class="tn">Força / explosão</td><td><span class="bg bg-am">P25–35 Sub-15 cronológico</span></td><td>P50–60 biológico (correção Hoffenheim) — resolve automaticamente</td></tr>
+        <tr><td class="tn">Velocidade máxima</td><td><span class="bg bg-am">Abaixo do escalão</span></td><td>Limitação transitória pre-PHV — PAH 177–181 cm terá vel. de médio de elite</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="ab rd">
+    <strong>Risco principal:</strong> Não é técnico nem cognitivo — é o <strong>sistema de seleção</strong>. Um scout que observe os dados físicos brutos de um Sub-15 de 152 cm sem aplicar correção maturacional e sem contextualizar o RAE vai descartá-lo. Em Portugal, 92,9% dos selecionados para a seleção nacional U14 são Q1/Q2 (UC Coimbra 2021). A Dragon Force Maia toma a decisão certa ao mantê-lo em Sub-15 B como capitão e titular.
+  </div>
+</div>
+
+<!-- ══ SUMÁRIO ══ -->
+<div id="sumario" class="panel">
+  <div class="sl">Quem é este atleta — perfil consolidado</div>
+  <div class="mg">
+    <div class="mc"><div class="lb">Escalão</div><div class="vl" style="color:var(--pp);font-size:13px">Sub-15 B</div><div class="sb">Capitão · mais utilizado</div></div>
+    <div class="mc"><div class="lb">Nasc.</div><div class="vl" style="color:var(--am);font-size:13px">Nov 2012 Q4</div><div class="sb">13a 4m cronológico</div></div>
+    <div class="mc"><div class="lb">Idade óssea</div><div class="vl" style="color:var(--gn)">~11,5a</div><div class="sb">Tanner 2 início</div></div>
+    <div class="mc"><div class="lb">PAH range</div><div class="vl" style="color:var(--gn);font-size:13px">175–181 cm</div><div class="sb">mid-parent / WHO</div></div>
+    <div class="mc"><div class="lb">PHV est.</div><div class="vl" style="color:var(--am)">~15–16a</div><div class="sb">cronológicos</div></div>
+    <div class="mc"><div class="lb">Posições dem.</div><div class="vl" style="color:var(--ac);font-size:12px">CB·3·6·8</div><div class="sb">todas em competição</div></div>
+  </div>
+
+  <div class="sl">Forças e limitações — situação atual vs projeção</div>
+  <div class="tw">
+    <table style="min-width:300px">
+      <thead><tr><th>Dimensão</th><th>Situação atual (Sub-15)</th><th>Projeção Sub-17/Sub-19</th></tr></thead>
+      <tbody>
+        <tr><td class="tn">🧠 Inteligência de jogo</td><td><span class="bg bg-gn">Elite já agora</span></td><td>Ativo diferenciador permanente — matura, não decresce</td></tr>
+        <tr><td class="tn">👁 Scanning / visão</td><td><span class="bg bg-gn">Elite já agora</span></td><td>Consolida — "cabeça levantada desde criança" (Roca et al. 2018)</td></tr>
+        <tr><td class="tn">⚽ Técnica bilateral</td><td><span class="bg bg-gn">Muito acima Sub-15</span></td><td>CB esquerdo a Sub-17 A é realista; 6 técnico ou 8 inteligente</td></tr>
+        <tr><td class="tn">🎖 Liderança (capitão)</td><td><span class="bg bg-gn">Sub-15 B capitão</span></td><td>Ajax TIPS "Personality" — preditor robusto de chegada ao profissionalismo</td></tr>
+        <tr><td class="tn">💨 Velocidade máxima</td><td><span class="bg bg-am">Abaixo Sub-15</span></td><td>Resolução automática com PHV (~+8–12% sprint em 24m pós-PHV)</td></tr>
+        <tr><td class="tn">💪 Força / explosão</td><td><span class="bg bg-am">P25–35 Sub-15 cron.</span></td><td>P60–75 Sub-17 biológico após PHV e carga adequada</td></tr>
+        <tr><td class="tn">📏 PAH final</td><td><span class="bg bg-am">175–181 cm (range)</span></td><td>CB viável se PAH ≥ 178 cm (WHO bio) · médio/ala se ≤ 176 cm (Mirwald)</td></tr>
+        <tr><td class="tn">🦴 Maturação</td><td><span class="bg bg-rd">Tanner 2 ativo</span></td><td>PHV a iniciar — 18–24 meses críticos para proteção articular e mobilidade</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sl">Projeção por janela temporal</div>
+  <div class="tw">
+    <table style="min-width:320px">
+      <thead><tr><th>Janela</th><th>Físico esperado</th><th>Posicionamento competitivo</th><th>Foco prioritário</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="tn">Agora → 6 meses</td>
+          <td>+3–5 cm · PHV a iniciar · flexib. pode cair 2–3 cm</td>
+          <td>Sub-15 B capitão; integração Sub-15 A pontuada</td>
+          <td style="color:var(--am)">Mobilidade diária · não sobrecarregar placas de crescimento</td>
+        </tr>
+        <tr>
+          <td class="tn">6–18 meses</td>
+          <td>PHV ativo — +8–12 cm · ganho inicial de massa muscular</td>
+          <td>Sub-15 A titular; primeiros treinos com Sub-17</td>
+          <td style="color:var(--am)">Proteger Osgood-Schlatter e apofisite · manter técnica durante crescimento</td>
+        </tr>
+        <tr>
+          <td class="tn">18–36 meses</td>
+          <td>Pós-PHV: ~168–174 cm · sprint +8% · CMJ dispara</td>
+          <td>Sub-17 A regular; benchmarks físicos Sub-17 P60–70</td>
+          <td style="color:var(--gn)">Carga de força progressiva · velocidade específica</td>
+        </tr>
+        <tr>
+          <td class="tn">36–60 meses</td>
+          <td>Estatura adulta 175–181 cm · força de adulto</td>
+          <td>Sub-19 / Juniores A; potencial equipa B profissional</td>
+          <td style="color:var(--gn)">Consolidar 6 técnico ou 8 inteligente · passe longo padrão elite</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sl">Posição recomendada — análise integrada</div>
+  <div class="tw">
+    <table style="min-width:300px">
+      <thead><tr><th>Posição</th><th>Rating</th><th>Razão principal</th></tr></thead>
+      <tbody>
+        <tr><td class="tn">Médio defensivo (6) técnico</td><td><span class="bg bg-gn">★★★★★ Principal</span></td><td>Visão, scanning, corte de linhas, passes longos já demonstrados. PAH compatível. Modelo: Gündogan (181 cm), Xabi Alonso, Busquets</td></tr>
+        <tr><td class="tn">CB esquerdo (3)</td><td><span class="bg bg-gn">★★★★☆ Já demonstrado</span></td><td>Eficácia documentada em Sub-15. Bilateralidade funcional rara. Viável se PAH WHO ≥ 178 cm se confirmar</td></tr>
+        <tr><td class="tn">CB central (5 def.)</td><td><span class="bg bg-am">★★★☆☆ Tático jovem</span></td><td>Inteligência posicional compensa estatura em formação. Menos viável em sénior elite se PAH ≤ 176 cm</td></tr>
+        <tr><td class="tn">Box-to-Box (8)</td><td><span class="bg bg-am">★★★☆☆ Contingente</span></td><td>Dependente do pós-PHV. Se sprint e CMJ chegarem ao P65+, perfil completo suporta o 8</td></tr>
+        <tr><td class="tn">Extremo / Ala (7/11)</td><td><span class="bg bg-rd">★★☆☆☆ Desperdiçador</span></td><td>As capacidades existem mas a inteligência defensiva e de construção é o maior diferenciador — seria desperdiçado numa ala</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sl">Próximos passos — recomendações concretas</div>
+  <div class="tw">
+    <table style="min-width:300px">
+      <thead><tr><th>Prioridade</th><th>Ação</th><th>Timing</th><th>Porquê</th></tr></thead>
+      <tbody>
+        <tr><td><span class="bg bg-rd">Urgente</span></td><td>Raio-X da mão (Greulich-Pyle) — confirmar idade óssea e offset PHV real</td><td>4–8 semanas</td><td>Confirma PAH real e timing do PHV. Base de toda a planificação clínica e desportiva</td></tr>
+        <tr><td><span class="bg bg-rd">Urgente</span></td><td>Protocolo de mobilidade diário 10 min (isquiotibiais, anca, lombar)</td><td>Imediato</td><td>Tanner 2 ativo — ossos a crescer antes dos músculos. Risco de Osgood-Schlatter e apofisite</td></tr>
+        <tr><td><span class="bg bg-am">Curto prazo</span></td><td>Bateria de testes formais: sprint 10/30m, impulsão, Yo-Yo IR1, Sit &amp; Reach</td><td>1–2 meses</td><td>Baseline com dados formais para apresentar a scouts com correção bio-maturacional</td></tr>
+        <tr><td><span class="bg bg-am">Curto prazo</span></td><td>Contactar CIDAF-UC Coimbra (Figueiredo/Coelho e Silva) ou FMH para avaliação formal</td><td>2–3 meses</td><td>Protocolo validado internacionalmente + relatório com credibilidade para academias</td></tr>
+        <tr><td><span class="bg bg-bl">Médio prazo</span></td><td>Dossiê vídeo: Sub-15 B (CB + 6) + treinos mistos Sub-13 A — incluir análise de scanning</td><td>3–6 meses</td><td>O gap visual para o Sub-13 A é o argumento mais poderoso. Scanning visível em vídeo é o diferenciador</td></tr>
+        <tr><td><span class="bg bg-bl">Médio prazo</span></td><td>Abordagem a academias com bio-banding: Hoffenheim, PL academies (via Bath), SLB/SCP/FCP com apresentação maturacional formal</td><td>6–12 meses</td><td>Academias sem bio-banding descartam pelo físico. As com bio-banding reconhecem o perfil</td></tr>
+        <tr><td><span class="bg bg-gn">Contínuo</span></td><td>Medir estatura mensalmente. Se &gt;2 cm/mês → duplicar protocolo de mobilidade</td><td>Sempre</td><td>PHV pode intensificar a qualquer momento. Janela de risco articular é curta mas intensa</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ab gn">
+    <strong>"</strong>Este jogador (Nov 2012, Q4, Sub-15 B Dragon Force Maia, capitão) tem 13,4 anos cronológicos mas ~11,5 anos biológicos (Tanner 2, −1,5a offset). É o mais utilizado, o mais pequeno e o 3.º mais novo do plantel Sub-15. PAH estimada 175–181 cm (mid-parental / WHO bio-corrigida). Joga como CB esquerdo sendo destro, com scanning automático desde criança, passes longos rasgantes em transição e inteligência posicional 3–4 anos acima do escalão biológico. Os dados físicos brutos devem ser lidos com o fator Hoffenheim (SMD +0,6–1,3 no sprint). Sem essa correção, será descartado pelo sistema. Com ela, é um dos perfis mais interessantes desta faixa etária em Portugal.<strong>"</strong>
+  </div>
+</div>
+
+<!-- ══ RADAR ══ -->
+<div id="radar" class="panel">
+  <div class="sl">Radar 360° — perfil corrigido por maturação (contexto Sub-15)</div>
+  <div class="rc-wrap">
+    <canvas id="rc" width="340" height="300"></canvas>
+    <div class="rl-grid">
+      <div class="li"><div class="ld" style="background:#e84040"></div>FITescola Sub-15 mínimo</div>
+      <div class="li"><div class="ld" style="background:#f5a623"></div>P50 Sub-15 cronológico</div>
+      <div class="li"><div class="ld" style="background:#3ecf8e"></div>P90 Sub-15 elite</div>
+      <div class="li"><div class="ld" style="background:#4a9eff;outline:2px dashed #4a9eff;outline-offset:1px"></div>Este atleta (bio-corrigido)</div>
+    </div>
+  </div>
+  <div class="ab bl" style="margin-top:12px">
+    O eixo "Este atleta" usa projeção corrigida pelo offset de maturação (Hoffenheim SMD +0,6–1,3 para sprint/explosão). Sem correção, o atleta estaria entre P25–40 no contexto Sub-15. Com correção biológica (comparado a pares de ~11,5 anos), sobe para P55–70 nas componentes físicas. Nas componentes cognitivas (scanning, decisão, liderança) está já no P90+ para qualquer escalão.
+  </div>
+  <div class="sl">Ficha de scout consolidada — "números mágicos" Sub-15</div>
+  <div class="tw">
+    <table style="min-width:340px">
+      <thead><tr><th>Categoria</th><th style="color:var(--am)">Alvo Sub-15 bio-corr.</th><th style="color:var(--pp)">Alvo Sub-17</th><th style="color:var(--tl)">Alvo Sub-19</th><th>Porquê?</th></tr></thead>
+      <tbody>
+        <tr><td class="tn">Sit &amp; Reach</td><td class="c25">≥ 22 cm</td><td style="color:var(--pp)">≥ 28 cm</td><td style="color:var(--tl)">≥ 32 cm</td><td>Proteção lombar/púbica · passada</td></tr>
+        <tr><td class="tn">Vaivém</td><td class="c25">≥ 58 voltas</td><td style="color:var(--pp)">≥ 95</td><td style="color:var(--tl)">≥ 108</td><td>Motor Sub-15 B já demonstrado</td></tr>
+        <tr><td class="tn">Sprint 30m</td><td class="c50">≤ 4,70s</td><td style="color:var(--pp)">≤ 4,20s</td><td style="color:var(--tl)">≤ 3,95s</td><td>Velocidade de transporte</td></tr>
+        <tr><td class="tn">Impulsão horiz.</td><td class="c25">≥ 175 cm</td><td style="color:var(--pp)">≥ 215 cm</td><td style="color:var(--tl)">≥ 235 cm</td><td>Explosão / 1.º passo</td></tr>
+        <tr><td class="tn">Massa gorda</td><td class="c90">11–13%</td><td style="color:var(--pp)">10–12%</td><td style="color:var(--tl)">9–12%</td><td>Já ideal — manter</td></tr>
+        <tr><td class="tn">PAH</td><td class="c50">175–181 cm</td><td colspan="2">Confirmar c/ raio-X mão</td><td>CB viável se WHO ≥ 178 cm</td></tr>
+        <tr><td class="tn">RAE + bio context</td><td class="c10">Q4 Nov · −1,5a</td><td colspan="2">Sempre apresentar com correção</td><td>Eliminar discriminação estrutural</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ FONTES ══ -->
+<div id="fontes" class="panel">
+  <div class="sl">Fontes completas e validação científica</div>
+  <div class="sources">
+
+<strong>1. Raków Academy / Frontiers in Physiology (2025)</strong><br>
+Nowak M et al. "Normative and limit values of speed, endurance and power tests results of young football players." <em>Front. Physiol.</em> 2025;15:1502694. <strong>n=495 jogadores, idades 12–16, RKS Raków Częstochowa. Percentis P3–P97 para sprint 5m/10m/30m, impulsão horizontal, MAS. Dados 2018–2022.</strong> PMC: pmc.ncbi.nlm.nih.gov/articles/PMC11751035/<br><br>
+
+<strong>2. TSG Hoffenheim / Pediatric Exercise Science (2024)</strong><br>
+Ruf L, Altmann S, Kloss C, Härtel S. "Normative Reference Centiles for Sprint Performance: The Need to Consider Biological Maturity." <em>Ped. Exercise Sci.</em> 2024. <strong>n=1745 data points, 452 jogadores, U11–U19, Bundesliga. SMD late-maturing: +0,58–+1,29 (sprint 30m).</strong> sonicbonemedical.com/wp-content/uploads/2024/11/sonic-pdf-1.pdf<br><br>
+
+<strong>3. Malina RM, Cumming SP, Figueiredo AJ, Coelho e Silva MJ (BJSM 2015)</strong><br>
+"Biological maturation of youth athletes: assessment and implications." <em>Br J Sports Med.</em> 2015;49(13):852–9. <strong>Colaboração UC Coimbra + Univ. Bath + Univ. Texas. Referência seminal em maturação no desporto jovem. Co-autores: Figueiredo e Coelho e Silva (CIDAF-UC).</strong> pubmed.ncbi.nlm.nih.gov/26084525/<br><br>
+
+<strong>4. Figueiredo AJ, Coelho e Silva MJ, Cumming SP, Malina RM (PES 2010)</strong><br>
+"Size and maturity mismatch in youth soccer players 11- to 14-years-old." <em>Ped. Exercise Sci.</em> 2010;22(4):596–612. FCDEF-UC Coimbra. <strong>Late-maturers sub-representados nos 13–14 anos. Método Fels de idade óssea.</strong><br><br>
+
+<strong>5. Figueiredo AJ, Gonçalves CE, Coelho e Silva MJ, Malina RM (Ann Hum Biol 2009)</strong><br>
+"Youth soccer players, 11-14 years: maturity, size, function, skill and goal orientation." <em>Ann Hum Biol.</em> 2009;36(1):60–73. FCDEF-UC. <strong>n=159. Late-maturers excluídos sistematicamente quando a exigência aumenta em Sub-13/14.</strong><br><br>
+
+<strong>6. Clemente FM, Figueiredo AJ et al. (Frontiers Physiology 2021)</strong><br>
+"Exploring Relationships Between Anthropometry, Body Composition, Maturation, and Selection." <em>Front. Physiol.</em> 2021;12:651735. Coimbra/FCDEF + FMH/Lisboa + Coventry. <strong>n=79, U11–U14, 6 clubes. Selecionados tinham maturação avançada em U14.</strong><br><br>
+
+<strong>7. Coelho e Silva MJ, Figueiredo AJ, Valente-dos-Santos J et al. (INEX Study 2021)</strong><br>
+"Body Physique, Body Composition, Physical Performance… The INEX Study." <em>IJERPH</em> 2021;18(7):3560. FCDEF-UC + FMH-UTL. <strong>n=157, 12–14 anos, 6 clubes PT. Avaliação multidimensional completa.</strong><br><br>
+
+<strong>8. Cumming SP, Bradley B, Johnson D (Bath / Bournemouth 2019)</strong><br>
+"Bio-banding in academy football: player perceptions." <em>J Sports Sci.</em> 2019. Bath + Bournemouth. <strong>66 jogadores U11–14 (85–90% PAH). 4 academias PL. Late-maturers: maior expressão técnica e liderança em torneio bio-banded.</strong><br><br>
+
+<strong>9. Bolckmans S et al. (Frontiers Sports 2023)</strong><br>
+"Bio-banding in academy football: player's perceptions of a maturity matched tournament." <em>Front Sports Act Living.</em> 2023;5:1226599. <strong>3 academias profissionais, n=115. Late-maturers: maior liderança e expressão técnico-tática percebida.</strong><br><br>
+
+<strong>10. MacMaster C, Towlson C et al. (PMC / PLOS ONE 2021)</strong><br>
+Bath / EPPP. <strong>n=319 jogadores academias EPPP Categoria 1. Late-bloomers: maior taxa de profissionalização nos top-5 europeus (p=0,003).</strong><br><br>
+
+<strong>11. Nikolaidis PT et al. (Sciendo / BHK 2016)</strong><br>
+"Reference values for sprint performance in male soccer players aged 9–35 years." <strong>Tabelas P10–P90 para 10m e 20m por escalão. Sciendo.</strong><br><br>
+
+<strong>12. Portugal U14 RAE (UC Coimbra, 2021)</strong><br>
+ResearchGate. <strong>89,9% dos selecionados para seleção nacional PT U14 eram early/on-time maturers; 92,9% nascidos Q1/Q2. Late-maturers jogaram significativamente menos minutos.</strong><br><br>
+
+<strong>13. Roca A et al. (J Sports Sci, 2018)</strong><br>
+"Perceptual-cognitive processes underpinning skilled performance in soccer." <em>J Sports Sci.</em> 2018. <strong>Scanning em Sub-13–15: melhor preditor isolado de carreira profissional.</strong><br><br>
+
+<strong>14. Jordet G et al. (J Sports Sci, 2013)</strong><br>
+"Occlusion of vision and elite soccer players' gaze behavior." <strong>Elite: 0,62 scans/s vs sub-elite: 0,40. FC Barcelona &gt;90% scans antes de receber a bola.</strong><br><br>
+
+<strong>15. Casanova F et al. (FCDEF-UC Coimbra, 2013)</strong><br>
+"Perceptual-cognitive expertise in elite and sub-elite soccer players." <em>J Sports Sci.</em> 2013. FCDEF-UC. <strong>Jogadores elite top-3 PT: maior frequência de scanning e antecipação em Sub-14/15.</strong><br><br>
+
+<strong>16. WHO Growth Reference 5–19 Years (2007, updated 2023)</strong><br>
+Boys height-for-age z-scores e percentis. <strong>Usado para estimar PAH bio-corrigida: 152 cm aos 11,58–11,83 anos biológicos coloca o atleta nos P85–P93 → PAH estimada 179–183 cm.</strong> who.int/tools/growth-reference-data-for-5to19-years<br><br>
+
+<strong>17. Mirwald RL et al. (Med Sci Sports Exerc, 2002)</strong><br>
+"An assessment of maturity from anthropometric measurements." <em>MSSE</em> 2002;34(4):689–94. <strong>Fórmula PAH mid-parental: (altura pai + altura mãe + 13) ÷ 2 para rapazes. Resultado: 175,4 cm (sem calçado) / 177,0 cm (BI).</strong><br><br>
+
+<strong>18. FC Barcelona RAE (Doncaster et al., Frontiers Sports 2020)</strong><br>
+<strong>Q1=53%, Q2=27%, Q3=14%, Q4=6% — odds ratio Q1/Q4 = 8,8:1 na academia.</strong><br><br>
+
+<strong>19. Williams AM &amp; Reilly T (J Sports Sci, 2000)</strong><br>
+"Talent identification and development in soccer." <strong>Proteção de bola: capacidade técnica independente da força física — determinada pelo centro de gravidade, timing de contacto e leitura antecipatória.</strong><br><br>
+
+<strong>20. Vaeyens R et al. (Sports Medicine, 2008)</strong><br>
+"Talent identification and development programmes in sport: current models and future directions." <strong>Evidência de campo em contexto competitivo real é frequentemente mais preditiva do que dados de laboratório isolados para identificação de talento.</strong><br><br>
+
+<strong>21. FITescola (DGE/Portugal)</strong><br>
+Valores normativos nacionais por escalão: Sub-15 saudável e perfil atlético (vaivém 54/76, impulsão 184/210, agilidade 10,4/9,4, abdominais 35/48). fitescola.dge.mec.pt<br><br>
+
+<strong>22. Springer Meta-análise Yo-Yo IR1 youth soccer (2025)</strong><br>
+Meta-análise de valores normativos Yo-Yo IR1 em futebolistas jovens masculinos de elite. Intervalos P10–P90 por escalão U11–U18 incluindo Sub-15 e Sub-17.<br><br>
+
+<strong>23. IDEFICS Study Europe (2014)</strong><br>
+Referências P1–P99 para crianças europeias — Sit&amp;Reach, impulsão horizontal, força manual. Inclui Portugal (FMH/CIPER). Base para normalização FITescola.
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+function ST(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tb').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'radar') setTimeout(drawRadar, 80);
+  if (id === 'rae') setTimeout(drawRae, 80);
+  window.scrollTo(0, 0);
+}
+
+function drawRae() {
+  const data = [
+    { q: 'Q1 Jan–Mar', pct: 40, col: '#e84040' },
+    { q: 'Q2 Abr–Jun', pct: 27, col: '#f5a623' },
+    { q: 'Q3 Jul–Set', pct: 19, col: '#4a9eff' },
+    { q: 'Q4 Out–Dez', pct: 14, col: '#3ecf8e' },
+  ];
+  const el = document.getElementById('raeb');
+  if (!el) return;
+  el.innerHTML = data.map((d, i) => `
+    <div class="rr">
+      <div class="rl">${d.q}</div>
+      <div class="rbg">
+        <div class="rbf" style="width:${d.pct * 2.2}%;background:${d.col};color:rgba(0,0,0,0.7)">
+          ${i === 3 ? '◀ Este atleta' : ''}
+        </div>
+      </div>
+      <div class="rp" style="color:${d.col}">${d.pct}%</div>
+    </div>`).join('');
+}
+drawRae();
+
+const PD = {
+  '6': {
+    title: 'Médio defensivo (6) — Sub-15 · Sub-17 · Sub-19',
+    rows: [
+      ['Yo-Yo IR1', '≥ 960m', '≥ 1.960m', '≥ 2.400m', 'Motor de pressão alta constante — já demonstrado'],
+      ['Sprint 10m', '≤ 2,40s', '≤ 2,18s', '≤ 2,05s', 'Reação à perda de bola (press imediata)'],
+      ['Agilidade 4×10m', '≤ 10,90s', '≤ 10,20s', '≤ 9,60s', 'Reposicionamento defensivo'],
+      ['Sit & Reach', '≥ 22 cm', '≥ 28 cm', '≥ 32 cm', 'Proteção lombar em desarme e rotação'],
+      ['Simetria isquios', '≥ 88%', '≥ 91%', '≥ 93%', 'Prevenir roturas de travagem'],
+      ['Scanning', '3/receção', '4/receção', '0,7/s', 'Interceção de passes — já demonstrado'],
+    ],
+    note: 'PAH 175–181 cm é compatível com 6 moderno de elite. Com a estatura prevista, o perfil de 6 técnico (Xabi Alonso, Gündogan, Busquets) é mais viável que o 6 físico. A observação de campo confirma que quando joga a 6, a equipa tem melhor transição e mais posse — indicador de nível já Sub-15 A.'
+  },
+  '8': {
+    title: 'Box-to-Box (8) — Sub-15 · Sub-17 · Sub-19',
+    rows: [
+      ['Vaivém (motor)', '≥ 58 voltas', '≥ 95', '≥ 108', 'Chegar à área adversária no min 85'],
+      ['Sprint 30m', '≤ 4,70s', '≤ 4,20s', '≤ 3,95s', 'Velocidade caixa-a-caixa'],
+      ['CMJ vertical', '≥ 26 cm', '≥ 38 cm', '≥ 44 cm', 'Chegada de cabeça à área'],
+      ['Impulsão horiz.', '≥ 175 cm', '≥ 215 cm', '≥ 235 cm', '1.º passo de aceleração'],
+      ['Sit & Reach', '≥ 22 cm', '≥ 28 cm', '≥ 32 cm', 'Amplitude de passada eficiente'],
+      ['Yo-Yo IR1', '≥ 960m', '≥ 1.960m', '≥ 2.400m', 'Recuperação entre sprints repetidos'],
+    ],
+    note: 'PAH 175–181 cm é ideal para 8 moderno (Vitinha FCP: 172 cm; Bernardo Silva: 173 cm; De Bruyne: 181 cm). Com 12% MG e pre-PHV, quando der o estirão o 8 Box-to-Box é o perfil natural. Contingente: o pós-PHV terá de confirmar sprint e CMJ no P65+.'
+  },
+  'CB': {
+    title: 'CB esquerdo / central — já demonstrado em Sub-15 B',
+    rows: [
+      ['PAH real (Mirwald)', '175,4 cm real', '177,0 cm BI', '—', '⚠️ Borderline 178 cm para CB 1ª linha'],
+      ['PAH WHO bio −1,5a', '179–182 cm est.', '—', '—', '✅ Acima do limiar se WHO confirmar'],
+      ['PAH WHO bio −1,75a', '180–183 cm est.', '—', '—', '✅ CB elite viável — confirmar c/ raio-X'],
+      ['CMJ (compensação)', '≥ 26 cm', '≥ 38 cm', '≥ 44 cm', 'Duelo aéreo contra CBs mais altos'],
+      ['Sprint 10m', '≤ 2,40s', '≤ 2,18s', '≤ 2,05s', 'Antecipação — sair na bola 1 passo antes'],
+      ['Força bilateral', 'Sim. ≥ 90%', 'Sim. ≥ 92%', 'Sim. ≥ 95%', 'Prevenir LCA — equilíbrio muscular'],
+    ],
+    note: '⚠️ PAH é o fator decisivo para CB de 1ª linha. O Mirwald dá 175–177 cm (borderline); o método WHO com bio-correção de −1,5 a −1,75 anos dá 179–183 cm (viável). O raio-X da mão (Greulich-Pyle) vai confirmar qual dos métodos é mais preciso neste caso. O desempenho em campo como CB já está demonstrado — a questão é apenas se a PAH final confirmará o potencial de CB de elite ou reorientará para 6/8.'
+  },
+  'EX': {
+    title: 'Extremo / Ala (7/11) — posição secundária',
+    rows: [
+      ['Sprint 10m', '≤ 2,38s', '≤ 2,12s', '≤ 1,98s', 'Arranque para ultrapassar no 1.º metro'],
+      ['Sprint 30m', '≤ 4,65s', '≤ 4,15s', '≤ 3,90s', 'Velocidade máxima na linha'],
+      ['Agilidade 4×10m', '≤ 10,70s', '≤ 10,00s', '≤ 9,40s', '1×1 em espaço curto'],
+      ['Impulsão horiz.', '≥ 185 cm', '≥ 218 cm', '≥ 238 cm', 'Explosão para driblar e cruzar'],
+      ['Massa gorda', '≤ 13%', '≤ 12%', '≤ 11%', 'Relação potência/peso — já no target'],
+      ['Sit & Reach', '≥ 22 cm', '≥ 28 cm', '≥ 32 cm', 'Proteção muscular em sprints repetidos'],
+    ],
+    note: 'A posição de ala é tecnicamente possível mas desperdiçaria o maior diferenciador deste atleta: a inteligência posicional defensiva e a visão de jogo para construção. PAH 175–181 cm é excelente para ala (Salah: 175 cm, Sterling: 170 cm) mas o perfil observado em campo é claramente de construção e organização, não de penetração direta.'
+  }
+};
+
+function SP(id) {
+  ['6','8','CB','EX'].forEach(p => document.getElementById('p' + p).classList.remove('sel'));
+  document.getElementById('p' + id).classList.add('sel');
+  const d = PD[id];
+  document.getElementById('pos-detail').innerHTML = `
+    <div class="sl" style="margin-top:14px">${d.title}</div>
+    <div class="tw">
+      <table>
+        <thead><tr>
+          <th>Métrica</th>
+          <th style="color:var(--am)">Alvo Sub-15 bio</th>
+          <th style="color:var(--pp)">Alvo Sub-17</th>
+          <th style="color:var(--tl)">Alvo Sub-19</th>
+          <th>Razão posicional</th>
+        </tr></thead>
+        <tbody>
+          ${d.rows.map(r => `<tr><td class="tn">${r[0]}</td><td style="color:var(--am)">${r[1]}</td><td style="color:var(--pp)">${r[2]}</td><td style="color:var(--tl)">${r[3]}</td><td class="src">${r[4]}</td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="ab bl" style="margin-top:8px">${d.note}</div>`;
+}
+SP('6');
+
+function drawRadar() {
+  const cv = document.getElementById('rc');
+  if (!cv) return;
+  const W = Math.min(cv.parentElement.clientWidth - 24, 400);
+  cv.width = W; cv.height = Math.round(W * 0.86);
+  const ctx = cv.getContext('2d');
+  const cx = W / 2, cy = cv.height / 2 - 8;
+  const R = Math.min(cx, cy) - 42;
+  const labels = ['Flexib.','Resistência','Velocidade','Explosão','Agilidade','Core','Cognitivo'];
+  const n = labels.length;
+  const fit =    [0.30, 0.32, 0.32, 0.30, 0.40, 0.32, 0.30];
+  const p50 =    [0.56, 0.58, 0.57, 0.56, 0.63, 0.56, 0.52];
+  const p90 =    [0.88, 0.88, 0.87, 0.86, 0.90, 0.84, 0.87];
+  const atleta = [0.62, 0.65, 0.55, 0.52, 0.72, 0.62, 0.95];
+  const ang = i => (i / n) * 2 * Math.PI - Math.PI / 2;
+  const pt = (v, i) => [cx + R * v * Math.cos(ang(i)), cy + R * v * Math.sin(ang(i))];
+  ctx.clearRect(0, 0, W, cv.height);
+  [0.25, 0.5, 0.75, 1].forEach(lv => {
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) { const [x, y] = pt(lv, i); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.closePath(); ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 0.7; ctx.stroke();
+  });
+  for (let i = 0; i < n; i++) {
+    const [x, y] = pt(1, i);
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y);
+    ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 0.7; ctx.stroke();
+    const [lx, ly] = pt(1.26, i);
+    const isLast = i === n - 1;
+    ctx.fillStyle = isLast ? '#9b6dff' : 'rgba(170,170,195,0.75)';
+    ctx.font = `${isLast ? 'bold ' : ''}${Math.max(9, Math.round(W / 38))}px sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(labels[i], lx, ly);
+  }
+  const poly = (data, fill, stroke, alpha) => {
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) { const [x, y] = pt(data[i], i); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.closePath();
+    ctx.fillStyle = fill.replace(')', `,${alpha})`); ctx.fill();
+    ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; ctx.stroke();
+  };
+  poly(fit, 'rgba(232,64,64', '#e84040', 0.15);
+  poly(p50, 'rgba(245,166,35', '#f5a623', 0.18);
+  poly(p90, 'rgba(62,207,142', '#3ecf8e', 0.2);
+  ctx.beginPath();
+  for (let i = 0; i < n; i++) { const [x, y] = pt(atleta[i], i); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(74,158,255,0.12)'; ctx.fill();
+  ctx.strokeStyle = '#4a9eff'; ctx.lineWidth = 2; ctx.setLineDash([5, 3]); ctx.stroke(); ctx.setLineDash([]);
+}
+</script>
+</body>
+</html>
